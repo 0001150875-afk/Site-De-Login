@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="esqueceu.css">
+    <link rel="icon" href="Midias/Login.Fav.webp" type="image/png">
+    <script src="esqueceu.js" defer></script>
+    <title>Redefinição de Senha</title>
+</head>
+<body>
+
+    <header class="site-header" aria-label="Cabeçalho">
+        <h1>Redefinição de Senha</h1>
+        <p>Não se preocupe — insira seu e-mail e enviaremos instruções para redefinir sua senha.</p>
+    </header>
+
+    <main role="main">
+        <div class="email-container">
+            <div class="login-image" aria-hidden="true">
+                <img src="Midias/Confidencial.png" alt="Ícone confidencial">
+            </div>
+
+            <form action="reset-password" method="post" aria-label="Formulário de redefinição de senha">
+                <div class="form-row">
+                    <label for="email">E-mail:</label>
+                    <input class="input-field" type="email" id="email" name="email" placeholder="seu@exemplo.com" required aria-required="true">
+                </div>
+
+                <button class="submit-btn" type="submit" aria-label="Enviar instruções">Enviar Instruções</button>
+            </form>
+
+            <div class="back-cta">
+                <a class="back-btn" href="index.html">Voltar ao login</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+        <div class="footer-right">
+            <p>Relaxe, não vamos roubar seus dados.</p>
+            <img src="Midias/Seguranca.png" alt="Segurança">
+        </div>
+    </footer>
+
+</body>
+</html>

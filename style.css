@@ -1,0 +1,398 @@
+:root{
+    --bg: #f3f6fb;
+    --card-bg: #ffffff;
+    --primary: #2463d6;
+    --primary-2: #145cbd;
+    --muted: #7a8391;
+    --radius: 14px;
+    --glass: rgba(255,255,255,0.6);
+}
+
+/* Reset e tipografia moderna */
+body {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, var(--bg), #e9eef7);
+    color: #223;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Classe utilitária para imagens menores */
+.small-image {
+    width: 150px; /* ajuste conforme necessário */
+    height: auto;
+}
+
+/* Layout centralizado para a tela de login */
+.login-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    min-height: calc(20vh - 10px);
+    padding: 20px;
+    flex: 1 0 auto;
+}
+
+/* Card visual para o formulário */
+.login-card {
+    background: linear-gradient(180deg, var(--card-bg), #fbfdff);
+    padding: 36px 36px;
+    border-radius: var(--radius);
+    box-shadow: 0 18px 60px rgba(13,38,76,0.12);
+    max-width: 520px;
+    margin: 0 auto; /* Garante que o card esteja sempre centralizado */
+}
+
+.login-card h1 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    letter-spacing: -0.2px;
+    text-align: center;
+    color: #333;
+}
+
+.login-card p {
+    margin: 0 0 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Campos de entrada */
+.input-field,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(248,250,255,0.9));
+    border: 1px solid rgba(34,51,82,0.06);
+    box-shadow: inset 0 -1px 0 rgba(10,22,44,0.02);
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+    width: 30%;
+    margin-bottom: 14px;
+    outline: none;
+    font-size: 15px;
+}
+
+.input-field:focus {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 70%, black 10%);
+    box-shadow: 0 10px 30px rgba(36,99,214,0.12);
+}
+
+/* Botão principal (maior especificidade para garantir aplicação) */
+.login-card .login-btn {
+    background: linear-gradient(90deg,var(--primary),var(--primary-2));
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    padding: 14px 18px;
+    box-shadow: 0 12px 30px rgba(20,92,189,0.16);
+    transition: transform .14s ease, box-shadow .14s ease;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.login-card .login-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 50px rgba(20,92,189,0.2);
+}
+
+.login-card .login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(20,92,189,0.14);
+}
+
+.login-card .login-btn:focus {
+    outline: 3px solid rgba(74,144,226,0.16);
+    outline-offset: 3px;
+}
+
+.login-card .login-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Variante secundária */
+.login-card .login-btn.secondary {
+    background: transparent;
+    color: #145cbd;
+    border: 1px solid rgba(20,92,189,0.12);
+    box-shadow: none;
+}
+
+.login-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-actions a {
+    color: #145cbd;
+    text-decoration: none;
+}
+
+.login-actions a:hover {
+    text-decoration: underline;
+}
+
+/* Ajustes na imagem */
+.login-image { display: flex; justify-content: center; }
+.login-image img {
+    border-radius: 12px;
+    max-width: 140px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.Senha-esquecida {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Ajustes para centralizar o form e limitar largura dos campos */
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center; /* centraliza inputs e botão quando o form é coluna */
+    margin: 0 auto;                                                                                     
+    width: 100%;
+    max-width: 420px; /* limita a largura total do formulário dentro do card */
+}
+
+/* Inputs ocupam 100% do espaço do form, mas têm um max-width para ficar alinhado */
+.login-card .input-field,
+.login-card input[type="text"],
+.login-card input[type="password"],
+.login-card input[type="email"] {
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+}
+
+/* Grid-based alignment para linhas do formulário (sobrescreve flex se necessário) */
+.login-card .form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr; /* label + input */
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.login-card .form-row label {
+    text-align: right;
+    padding-right: 8px;
+    font-size: 14px;
+    color: #444;
+}
+
+.login-card .form-row .input-field,
+.login-card .form-row input[type="text"],
+login-card .form-row input[type="password"],
+login-card .form-row input[type="email"] {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .login-card .form-row {
+        grid-template-columns: 1fr; /* empilha label acima do input */
+        align-items: stretch;
+    }
+    .login-card .form-row label {
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 6px;
+    }
+}
+
+/* Ajusta a .form-row para respeitar a largura do form */
+.form-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+/* Limita também a largura do botão para acompanhar os inputs */
+.login-card .login-btn {
+    display: block;
+    margin: 12px auto 0;
+    width: 100%;
+    max-width: 340px;
+}
+
+/* Responsividade: em telas pequenas o form volta a ocupar toda a largura */
+@media (max-width: 480px) {
+    .login-card form {
+        max-width: 100%;
+        align-items: stretch;
+    }
+    .login-card .input-field,
+    .login-card input[type="text"],
+    .login-card input[type="password"],
+    .login-card input[type="email"] {
+        max-width: 100%;
+    }
+    .login-card .login-btn {
+        max-width: 100%;
+    }
+}
+
+/* Faz o layout ocupar a altura total e mantém o footer no final */
+html, body {
+    height: 100%;
+}
+
+/* Ajustes de alinhamento gerais */
+.site-header {
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Garante que o card esteja sempre centralizado */
+.login-card {
+    margin: 0 auto;
+}
+
+/* Rodapé: central em dispositivos pequenos, espaçado em telas maiores */
+.site-footer {
+    width: 100%;
+    max-width: 980px;
+    margin: 20px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* padrão: centralizado */
+    gap: 12px;
+    padding: 14px 20px;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.site-footer .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-footer img {
+    height: 28px;
+    display: inline-block;
+}
+
+@media (max-width: 480px) {
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    .site-footer .footer-right {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 700px) {
+    .site-footer {
+        justify-content: space-between; /* em telas maiores, espaço entre esquerda e direita */
+        padding: 16px 40px;
+    }
+}
+
+/* Animação sutil para o cartão */
+@keyframes floatCard{ 0%{ transform: translateY(0);}50%{ transform: translateY(-6px);}100%{ transform: translateY(0);} }
+.login-card { animation: floatCard 6s ease-in-out infinite; }
+
+@media (max-width: 700px){
+    .login-card { padding: 22px; margin: 16px; }
+    .login-image img { max-width: 96px; }
+}
+
+/* CTA de registro dentro do card */
+.register-cta {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.register-cta .register-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--primary-2);
+    border: 1px solid rgba(20,92,189,0.12);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .12s, transform .12s;
+}
+
+.register-cta .register-btn:hover {
+    background: rgba(20,92,189,0.06);
+    transform: translateY(-2px);
+}
+
+/* Modal/Toast de erro */
+.error-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    z-index: 9999;
+}
+
+.error-modal {
+    background: #fff;
+    color: #222;
+    padding: 18px 20px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(6,18,40,0.25);
+    max-width: 360px;
+    width: calc(100% - 40px);
+    text-align: center;
+    animation: errorPop .3s ease-out;
+}
+
+.error-modal h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #c23a3a;
+}
+
+.error-modal p { margin: 0 0 10px; color: #444; }
+
+.error-modal .close-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #e74c3c, #c23a3a);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@keyframes errorPop{ from{ transform: translateY(8px); opacity: 0 } to{ transform: translateY(0); opacity: 1 } }

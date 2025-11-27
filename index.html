@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Midias/Login.Fav.webp" type="image/png">
+    <script src="script.js" defer></script>
+
+    <title>Pagina; Login Home</title>
+</head>
+<body>
+
+    <header class="site-header" aria-label="Cabeçalho">
+        <h1>Bem Vindo à Página de Login</h1>
+        <p>Por favor, insira suas credenciais para continuar.</p>
+    </header>
+
+    <main role="main">
+        <div class="login-wrapper">
+            <div class="login-card">
+
+                <div class="login-image" aria-hidden="true">
+                    <img src="Midias/Cadeado.png" alt="Ícone de segurança">
+                </div>
+
+                <div class="login-instructions">
+                    <p>Insira seu nome de usuário e senha nos campos abaixo:</p>
+                </div>
+
+                <form action="login" method="post" aria-label="Formulário de login">
+                    <div class="form-row">
+                        <label for="username">Nome de Usuário:</label>
+                        <input class="input-field" type="text" id="username" name="username" placeholder="Digite seu usuário" required aria-required="true">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="password">Senha:</label>
+                        <input class="input-field" type="password" id="password" name="password" placeholder="Digite sua senha" required aria-required="true">
+                    </div>
+
+                    <button class="login-btn" type="submit" aria-label="Entrar">Entrar</button>
+                </form>
+
+                <div class="Senha-esquecida">
+                    <p>Esqueceu sua senha? <a href="esqueceu.html">Clique aqui</a> para redefini-la.</p>
+                </div>
+
+                <div class="register-cta">
+                    <p>Não tem conta? <a class="register-btn" href="NovoM.html">Criar Conta</a></p>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+        <div class="footer-right">
+            <p>Relaxe, não vamos roubar seus dados.</p>
+            <img src="Midias/Seguranca.png" alt="Segurança">
+        </div>
+    </footer>
+
+</body>
+</html>

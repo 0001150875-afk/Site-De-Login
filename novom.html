@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="NovoM.css">
+    <link rel="icon" href="Midias/Login.Fav.webp" type="image/png">
+    <script src="NovoM.js" defer></script>
+    <title>Criar Uma Conta</title>
+</head>
+<body>
+
+    <header class="site-header" aria-label="Cabeçalho">
+        <h1>Criar Nova Conta</h1>
+        <p>Preencha o formulário abaixo para criar sua conta.</p>
+    </header>
+
+    <main>
+        <form action="create-account" method="post" aria-label="Formulário de criação de conta">
+
+            <div class="form-row">
+                <label for="new-username">Nome de Usuário:</label>
+                <input class="input-field" type="text" id="new-username" name="new-username" placeholder="Escolha um nome de usuário" required aria-required="true">
+            </div>
+
+            <div class="form-row">
+                <label for="new-email">E-mail:</label>
+                <input class="input-field" type="email" id="new-email" name="new-email" placeholder="seu@exemplo.com" required aria-required="true">
+            </div>
+
+            <div class="form-row">
+                <label for="confirm-email">Confirmar E-mail:</label>
+                <input class="input-field" type="email" id="confirm-email" name="confirm-email" placeholder="Confirme seu e-mail" required aria-required="true">
+            </div>
+
+            <div class="form-row">
+                <label for="new-password">Senha:</label>
+                <input class="input-field" type="password" id="new-password" name="new-password" placeholder="Crie uma senha" required aria-required="true">
+            </div>
+
+            <div class="form-row">
+                <label for="confirm-password">Confirmar Senha:</label>
+                <input class="input-field" type="password" id="confirm-password" name="confirm-password" placeholder="Confirme sua senha" required aria-required="true">
+            </div>
+
+            <div class="form-row">
+                <button class="submit-btn" type="submit" aria-label="Criar Conta">Criar Conta</button>
+            </div>
+
+        </form>
+
+        <div style="text-align:center; margin-top:12px;">
+            <a class="back-btn" href="index.html">Voltar ao login</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+        <div class="footer-right">
+            <p>Relaxe, não vamos roubar seus dados.</p>
+            <img src="Midias/Seguranca.png" alt="Segurança">
+        </div>
+    </footer>
+
+</body>
+</html>

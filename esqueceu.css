@@ -1,0 +1,274 @@
+:root{
+    --bg: #f3f6fb;
+    --card-bg: #ffffff;
+    --primary: #2463d6;
+    --primary-2: #145cbd;
+    --muted: #7a8391;
+    --radius: 14px;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, var(--bg), #e9eef7);
+    color: #223;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-header {
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.email-container {
+    background: linear-gradient(180deg, var(--card-bg), #fbfdff);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: 0 18px 60px rgba(13,38,76,0.08);
+    max-width: 520px;
+    margin: 0 auto;
+    flex: 1 0 auto;
+}
+
+.email-container h1 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #333;
+}
+
+.email-container p {
+    margin: 0 0 18px;
+    color: #666;
+}
+
+/* Inputs iguais aos da página principal */
+.email-container .input-field,
+.email-container input[type="email"],
+.email-container input[type="text"] {
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 14px;
+    margin: 8px auto 14px;
+    border: 1px solid rgba(34,51,82,0.06);
+    border-radius: 10px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(248,250,255,0.9));
+}
+
+.email-container .input-field:focus,
+.email-container input[type="email"]:focus,
+.email-container input[type="text"]:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 4px 12px rgba(74,144,226,0.15);
+}
+
+/* Botão azul idêntico ao .login-btn */
+.email-container .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg,var(--primary),var(--primary-2));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    transition: transform .12s, box-shadow .12s, background .15s;
+    box-shadow: 0 12px 30px rgba(20,92,189,0.16);
+    margin: 8px auto 0;
+}
+
+.email-container .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(20,92,189,0.22);
+}
+
+.email-container .submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(20,92,189,0.14);
+}
+
+.email-container .submit-btn:focus {
+    outline: 3px solid rgba(74,144,226,0.16);
+    outline-offset: 3px;
+}
+
+.email-container .submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Link auxiliar */
+.email-container .back-link {
+    display: block;
+    margin-top: 12px;
+    color: #145cbd;
+    text-decoration: none;
+}
+
+.email-container .back-link:hover {
+    text-decoration: underline;
+}
+
+/* Centraliza o cabeçalho nesta página */
+.site-header {
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Garante que o email-container esteja centralizado e com largura similar ao card principal */
+.email-container {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* Centraliza a imagem dentro do container */
+.email-container .login-image {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+/* Alinhamento das linhas do formulário usando grid (label + input) */
+.email-container .form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.email-container .form-row label { text-align: right; padding-right: 8px; }
+.email-container .form-row .input-field { width: 100%; min-width: 0; }
+
+/* Formulário centralizado */
+.email-container form { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+/* Button centralizado e com largura coerente */
+.email-container .submit-btn { width: 100%; max-width: 340px; display: block; margin: 8px auto 0; }
+
+/* Botão voltar dentro do card */
+.back-cta { margin-top: 12px; text-align: center; }
+.back-cta .back-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--primary-2);
+    border: 1px solid rgba(20,92,189,0.12);
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-cta .back-btn:hover { background: rgba(20,92,189,0.06); transform: translateY(-2px); }
+
+/* Responsividade: empilha label acima do input em telas pequenas */
+@media (max-width: 480px) {
+    .email-container .form-row { grid-template-columns: 1fr; }
+    .email-container .form-row label { text-align: left; padding-right: 0; margin-bottom: 6px; }
+    .site-header { padding: 0 12px; }
+}
+
+@media (max-width: 700px){
+    .email-container{ margin: 16px; padding: 18px; }
+    .login-image img{ max-width: 96px; }
+}
+
+.login-image {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #999;
+    font-size: 14px;
+}
+
+footer img {
+    width: 50px;
+    margin-top: 10px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Barra de rodapé (site-footer) */
+.site-footer {
+    background: linear-gradient(90deg, #145cbd, #0f4ea1);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+    margin: 20px auto 0;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.site-footer .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-footer img {
+    height: 28px;
+    display: inline-block;
+}
+
+@media (max-width: 480px) {
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    .site-footer .footer-right {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 700px) {
+    .site-footer {
+        justify-content: space-between;
+        padding: 16px 40px;
+    }
+}
+
+/* Garantir que o footer fique no final da página */
+html, body {
+    height: 100%;
+}
